@@ -1,0 +1,15 @@
+workflows:
+  android-workflow:
+    name: Android Build
+    environment:
+      vars:
+        GRADLE_OPTS: "-Xmx3g -XX:+HeapDumpOnOutOfMemoryError"
+    scripts:
+      - name: Clean project
+        script: ./gradlew clean
+      - name: Build Debug APK
+        script: ./gradlew assembleDebug
+      - name: Build Release APK
+        script: ./gradlew assembleRelease
+    artifacts:
+      - app/build/outputs/**/*.apk
